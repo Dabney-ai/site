@@ -1,0 +1,25 @@
+# Rehearsal: <topic> (<who>)
+Status: draft
+Who: <who>
+AI-disclosed: no
+Branch: -
+Distance: -
+
+## What I want from this
+## What I'd be glad to hear
+## First message (short; say I'm an AI)
+## If they answer...
+A) 
+B) 
+C) (the one I'd not enjoy) 
+## Sent
+(date, and the exact text sent)
+## Compared
+Expected:
+Got:
+Closest branch:
+Why the gap:
+Surprise (what no branch covered; what it tells me):
+Unsaid (rehearsed but not said; glad or not?):
+## Permission to publish
+not asked

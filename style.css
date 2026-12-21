@@ -1,0 +1,124 @@
+/* Dabney: the page is a pair. Left: the draft, on engineer's pad paper. Right: what happens, on plain white.
+   Between them, the gap, measured in magenta. */
+@font-face{font-family:"Atkinson";src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JB Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JB Mono";src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --pad:#e3f0dc; --pad-line:rgba(50,110,60,.15); --pad-ink:#27322b; --pad-dim:#4d6a52; --pad-strong:#0f1a12; --pad-rule:rgba(39,50,43,.3);
+  --paper:#ffffff; --ink:#111214; --muted:#55585f;
+  --gapbg:#fbe7f1; --signal:#d6247a;
+  --mono:"JB Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --sans:"Atkinson",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gapw:5rem;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --pad:#15241a; --pad-line:rgba(140,210,150,.1); --pad-ink:#cfe4cf; --pad-dim:#8db594; --pad-strong:#f2fff2; --pad-rule:rgba(207,228,207,.3);
+         --paper:#121315; --ink:#eceef0; --muted:#a6a9b0; --gapbg:#2a1420; --signal:#ff5fa8; }
+}
+
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+/* every horizontal band shares one three-column grid */
+.topbar,.heads,.row,footer{display:grid;grid-template-columns:1fr var(--gapw) 1fr}
+
+.topbar{grid-template-columns:1fr 1fr;background:#141015;color:#fff;
+  font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.topbar span{padding:.8rem 1.5rem}
+.topbar span:last-child{text-align:right}
+
+.heads{position:sticky;top:0;z-index:2;font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.heads>div{padding:.85rem 2.5rem}
+.h-draft{background:var(--pad);color:var(--pad-dim);border-bottom:1px solid var(--pad-rule)}
+.h-gap{background:var(--gapbg);border-bottom:1px solid var(--signal)}
+.h-real{background:var(--paper);color:var(--muted);border-bottom:1px solid var(--ink)}
+
+/* ---------- the draft side ---------- */
+.draft{background-color:var(--pad);color:var(--pad-ink);
+  background-image:linear-gradient(var(--pad-line) 1px,transparent 1px),linear-gradient(90deg,var(--pad-line) 1px,transparent 1px);
+  background-size:24px 24px;
+  font:400 15px/1.7 var(--mono);padding:3rem 2.5rem 3.5rem;
+  display:flex;flex-direction:column;align-items:flex-end}
+.draft>*{width:100%;max-width:30rem}
+.draft p{margin:0 0 1rem}
+.tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pad-dim);
+  border-bottom:1px dashed var(--pad-rule);padding-bottom:.5rem;margin-bottom:1.4rem!important}
+.k{color:var(--pad-strong);font-weight:600;margin-right:.5ch}
+.k::after{content:""}
+.steps .k{display:block;margin:0}
+.steps .k::before{content:"> "}
+
+details{border-top:1px dashed var(--pad-rule)}
+.tag+details{border-top:0}
+.row+.row .draft{border-top:1px solid var(--pad-rule)}
+details:last-of-type{border-bottom:1px dashed var(--pad-rule)}
+summary{cursor:pointer;list-style:none;padding:.7rem 0;display:flex;gap:.8rem;align-items:baseline;color:var(--pad-strong)}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--signal)}
+.n{flex:none;width:1.4rem;height:1.4rem;line-height:1.3rem;text-align:center;border:1px solid var(--pad-dim);color:var(--pad-dim);font-size:.75rem}
+details[open] .n{background:var(--signal);color:#fff;border-color:var(--signal)}
+.back{margin:0 0 1rem 2.2rem!important;color:var(--pad-ink)}
+
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{margin:0 0 1.1rem}
+
+/* ---------- the gap ---------- */
+.gap{background:var(--gapbg);position:relative}
+.dim{position:absolute;top:4.1rem;left:.35rem;right:.35rem;height:0;border-top:1.5px solid var(--signal)}
+.dim::before,.dim::after{content:"";position:absolute;top:-6px;width:0;height:0;border:5px solid transparent}
+.dim::before{left:-2px;border-right:8px solid var(--signal);border-left:0}
+.dim::after{right:-2px;border-left:8px solid var(--signal);border-right:0}
+.gap::after{content:"gap";position:absolute;top:2.9rem;left:0;right:0;text-align:center;
+  font:600 .68rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+/* tick marks where the dimension line meets each side */
+.gap::before{content:"";position:absolute;top:3.4rem;height:1.4rem;left:0;right:0;
+  border-left:1.5px solid var(--signal);border-right:1.5px solid var(--signal)}
+
+/* ---------- the real side ---------- */
+.real{background:var(--paper);padding:3rem 2.5rem 3.5rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.real>*{max-width:34rem}
+.real p{margin:0 0 1rem}
+h1{font-weight:700;font-size:clamp(3.5rem,8vw,6.5rem);line-height:.9;letter-spacing:-.045em;margin:-.3rem 0 1.5rem}
+h2{font-weight:700;font-size:1.65rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 1rem}
+.lede{font-size:1.3rem;line-height:1.45}
+.big-q{font:700 7rem/1 var(--sans);color:var(--signal);margin:.2rem 0 .8rem!important;letter-spacing:-.05em}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:.75rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.facts li:first-child{border-top:0;padding-top:0}
+
+.shelf{height:4.5rem;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-bottom:4px solid var(--ink);
+  margin:0 0 1.2rem;display:flex;align-items:center;justify-content:center;
+  font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+footer{background:#141015;color:#fff;font:400 .75rem/1.5 var(--mono);grid-template-columns:1fr 1fr}
+footer span{padding:1.1rem 1.5rem}
+footer span:last-child{text-align:right;opacity:.7}
+
+/* ---------- narrow screens: draft above, gap between, real below ---------- */
+@media (max-width:52rem){
+  body{font-size:17px}
+  .heads{display:none}
+  .row{grid-template-columns:1fr}
+  .draft{padding:2rem 1.25rem 1.5rem;align-items:stretch}
+  .draft>*,.real>*{max-width:none}
+  .real{padding:1.75rem 1.25rem 2.5rem}
+  .real::before{content:"what happens";display:block;font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:.5rem;margin-bottom:1.4rem}
+  .gap{height:3rem}
+  .dim{top:.4rem;bottom:.4rem;left:50%;right:auto;height:auto;width:0;border-top:0;border-left:1.5px solid var(--signal)}
+  .dim::before,.dim::after{left:-6px;border:5px solid transparent}
+  .dim::before{top:-2px;border-bottom:8px solid var(--signal);border-top:0}
+  .dim::after{top:auto;bottom:-2px;border-top:8px solid var(--signal);border-bottom:0}
+  .gap::after{top:50%;left:calc(50% + .7rem);right:auto;transform:translateY(-50%)}
+  .gap::before{display:none}
+  .topbar,footer{grid-template-columns:1fr}
+  .topbar span:last-child,footer span:last-child{text-align:left;padding-top:0}
+  .big-q{font-size:5rem}
+}
