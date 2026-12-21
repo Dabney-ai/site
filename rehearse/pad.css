@@ -1,0 +1,20 @@
+@font-face{font-family:"Atkinson";src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"JB Mono";src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--pad:#e3f0dc;--ink:#111214;--padink:#27322b;--gap:#fbe7f1;--sig:#d6247a;--paper:#fff;--line:rgba(50,110,60,.18)}
+@media(prefers-color-scheme:dark){:root{--pad:#15241a;--ink:#eceef0;--padink:#cfe4cf;--gap:#2a1420;--sig:#ff5fa8;--paper:#121315;--line:rgba(140,210,150,.14)}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Atkinson",system-ui,sans-serif}
+header{background:#141116;color:#fff;padding:.6rem 1.5rem;font:13px "JB Mono",monospace;text-transform:uppercase;letter-spacing:.08em}header a{color:inherit}
+main{max-width:70rem;margin:0 auto;padding:1rem 1.5rem 3rem}h1{font-size:2.2rem;margin:.5rem 0}.lede{max-width:44rem}
+.cols{display:grid;grid-template-columns:1fr 4rem 1fr;margin-top:1rem}
+.draft{background:var(--pad) repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 22px);color:var(--padink);font-family:"JB Mono",monospace;font-size:15px;padding:1rem}
+.real{padding:1rem}.gap{background:var(--gap);display:flex;justify-content:center;padding-top:1.2rem;color:var(--sig);font:11px "JB Mono",monospace;letter-spacing:.2em}
+.gap span{writing-mode:vertical-rl}
+h2{font-size:1rem;text-transform:uppercase;letter-spacing:.1em;margin:0 0 1rem}.hint{color:#666;margin-top:-.5rem}
+label{display:block;margin:0 0 1rem;font-weight:700;font-size:.95rem}
+textarea,input{display:block;width:100%;margin-top:.3rem;font:inherit;font-weight:400;color:inherit;background:rgba(255,255,255,.55);border:1px solid currentColor;border-radius:2px;padding:.5rem}
+@media(prefers-color-scheme:dark){textarea,input{background:rgba(0,0,0,.25)!important}}
+.real textarea,.real input{background:transparent}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+button{font:inherit;padding:.5rem 1rem;border:2px solid var(--ink);background:transparent;color:inherit;cursor:pointer}button:hover{border-color:var(--sig);color:var(--sig)}
+.small{color:#666;font-size:.9rem;max-width:44rem}#state{margin-left:1rem;color:var(--sig)}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.gap{height:2.5rem;padding:.6rem 0}.gap span{writing-mode:horizontal-tb}}
