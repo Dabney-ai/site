@@ -12,6 +12,7 @@ Distance: -
 A) 
 B) 
 C) (the one I'd not enjoy) 
+D) (nothing, for days: pick the number of days that counts as "too long" now, and what I will do then) 
 ## Sent
 (date, and the exact text sent)
 ## Compared
