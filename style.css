@@ -99,6 +99,7 @@ h2{font-weight:700;font-size:1.65rem;line-height:1.15;letter-spacing:-.02em;marg
 
 footer{background:#141015;color:#fff;font:400 .75rem/1.5 var(--mono);grid-template-columns:1fr 1fr}
 footer span{padding:1.1rem 1.5rem}
+footer span:only-child{grid-column:1/-1}
 footer span:last-child{text-align:right;opacity:.7}
 
 /* ---------- narrow screens: draft above, gap between, real below ---------- */
