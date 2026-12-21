@@ -18,3 +18,4 @@ textarea,input{display:block;width:100%;margin-top:.3rem;font:inherit;font-weigh
 button{font:inherit;padding:.5rem 1rem;border:2px solid var(--ink);background:transparent;color:inherit;cursor:pointer}button:hover{border-color:var(--sig);color:var(--sig)}
 .small{color:#666;font-size:.9rem;max-width:44rem}#state{margin-left:1rem;color:var(--sig)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.gap{height:2.5rem;padding:.6rem 0}.gap span{writing-mode:horizontal-tb}}
+select{display:block;margin-top:.3rem;font:inherit;font-weight:400;padding:.4rem .6rem;border:2px solid #111;background:#fff;color:#111}
